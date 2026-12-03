@@ -217,3 +217,12 @@ class GumballMachineTest {
 
 - **Tests run (`results/mvn-test-B.txt`):** `15` (`14` амжилттай, `1` унасан)
 - **Юу батлав ба юу баталж чадсангүй:** Шилжилтийн тестүүд нь ганц алхам бүрийн оролт, гаралтыг шалгаж, энэ шатанд `t10_ready_turnCrank_withLastGumball_transitionsToSoldOut` тест доторх `assertFalse(m.hasCoin())` нь инвариант I3 зөрчигдсөнийг шууд барьсан. Гэвч дан ганц шилжилтийн тестүүд нь олон үйлдэл дараалан хийгдэх үеийн бүх боломжит төлөвийн огторгуйг бүрэн шалгаж чадахгүй.
+
+---
+
+## Хэсэг C: Мини Bounded Model Checker
+
+- **Нийт шалгасан дараалал (`results/checker-bug.txt`):** `4095`
+- **Нийт зөрчлийн тоо:** `196`
+- **Хамгийн богино сөрөг жишээ:** `Эхний бохь = 1`, `Дараалал = [insertCoin, turnCrank]` → **Зөрчил:** `I3 (hasCoin <=> READY)`
+- **Шинжилгээ:** `GumballMachine.turnCrank()` функц дотор сүүлийн бохийг гаргасны дараа (`gumballs == 0`) төлөвийг `SOLD_OUT` болгосон боловч `hasCoin = false;` болгохыг мартсан байна. Хэсэг B-гийн `t10_ready_turnCrank_withLastGumball_transitionsToSoldOut` тест дотор `assertFalse(m.hasCoin())` шалгалт байсан тул Хэсэг B дээр ч мөн баригдсан (хэрэв зөвхөн `getState()` ба `getGumballs()`-ийг шалгасан бол Хэсэг B ногоон гарч алдааг алдах байсан).
