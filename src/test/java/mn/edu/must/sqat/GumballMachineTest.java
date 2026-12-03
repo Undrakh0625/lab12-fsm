@@ -137,4 +137,13 @@ class GumballMachineTest {
         assertEquals(4, m.getGumballs());
         assertFalse(m.hasCoin());
     }
+
+    @Test
+    void regression_lastGumballTurnCrank_resetsHasCoinAndSatisfiesI3() {
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        m.turnCrank();
+        assertEquals(SOLD_OUT, m.getState());
+        assertFalse(m.hasCoin());
+    }
 }
