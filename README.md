@@ -85,7 +85,7 @@ stateDiagram-v2
 
 ## Хэсэг D: Алдааг засах ба дахин баталгаажуулах
 
-### Засварын бодит diff (`git show HEAD~1 -- src/main`)
+### Засварын бодит diff (`git show 5651319 -- src/main`)
 ```diff
 diff --git a/src/main/java/mn/edu/must/sqat/GumballMachine.java b/src/main/java/mn/edu/must/sqat/GumballMachine.java
 index f43ac6d..4372a2e 100644
